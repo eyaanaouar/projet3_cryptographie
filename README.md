@@ -6,12 +6,12 @@
 | `corrige/messagerie.py` | version corrigée (AES-256-GCM, RSA-OAEP, RSA-PSS, clés protégées, anti-rejeu) |
 | `attaques/` | 7 scripts d'attaque, chacun rejouable sur les deux versions |
 | `tests/test_securite.py` | 26 tests automatiques des propriétés de sécurité de la version corrigée |
-| `rapport/` | rapport d'audit PDF et son script de génération |
+| `rapport/Rapport_audit_QuickChat.pdf` | rapport d'audit (version finale) |
 
 ## Installation
 
 ```bash
-pip install cryptography pytest reportlab
+pip install cryptography pytest
 ```
 
 ## Lancement
@@ -29,10 +29,12 @@ python attaques/lancer_toutes.py
 
 # tests de sécurité
 python -m pytest -v tests
-
-# régénérer le rapport PDF
-python rapport/generer_rapport.py
 ```
 
 Les scripts d'attaque travaillent dans un dossier temporaire, avec des utilisateurs et
 mots de passe de démonstration uniquement. Ne pas déposer `cles/` ni `messages/` sur GitHub.
+
+## Rapport
+
+Le rapport d'audit final se trouve dans `rapport/Rapport_audit_QuickChat.pdf` : il présente les
+7 failles identifiées, les attaques qui les exploitent, les corrections apportées et les résultats des tests.
