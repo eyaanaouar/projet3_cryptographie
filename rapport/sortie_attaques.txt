@@ -1,0 +1,98 @@
+=== A1 - Clé de session prévisible (random + time) — cible : vulnerable ===
+Message intercepté (date en clair) : 1797522688
+Graine trouvée : 1797522688 -> clé 9e7c8f0c35067a611c1ead525ff31b33
+Message déchiffré par l'attaquant : Code d'acces au batiment : 4417-B
+
+>>> ATTAQUE RÉUSSIE
+
+=== A1 - Clé de session prévisible (random + time) — cible : corrige ===
+Message intercepté (date en clair) : 1797522691
+Aucune des 241 graines ne donne la clé : la clé ne dépend plus de l'heure.
+
+>>> ATTAQUE BLOQUÉE
+
+=== A2 - RSA textbook e=3 : racine cubique — cible : vulnerable ===
+Même clé chiffrée deux fois -> chiffrés identiques ? True
+Clé AES retrouvée par racine cubique : 331d6f158f728aae37b5532960770543
+Message déchiffré par l'attaquant : Virement prevu vendredi, ne pas en parler
+
+>>> ATTAQUE RÉUSSIE
+
+=== A2 - RSA textbook e=3 : racine cubique — cible : corrige ===
+Même clé chiffrée deux fois -> chiffrés identiques ? False
+c n'est pas un cube parfait : la racine cubique ne donne rien (OAEP + e=65537).
+
+>>> ATTAQUE BLOQUÉE
+
+=== A3 - Réutilisation de nonce AES-GCM (C1 xor C2 = P1 xor P2) — cible : vulnerable ===
+Dates des deux messages : 1797522699 1797522699
+Texte reconstruit par l'attaquant : b'Le mot de passe du wifi est Tournesol#2026'
+
+>>> ATTAQUE RÉUSSIE
+
+=== A3 - Réutilisation de nonce AES-GCM (C1 xor C2 = P1 xor P2) — cible : corrige ===
+Dates des deux messages : 1797522701 1797522701
+Texte reconstruit par l'attaquant : b'\x85\x803\xf0\xd6\xe7\xbb\xe2\xee\x07*4\xa9\xed\xcd_&$\xe5\x83\x90I\xc7\xf4\xbf|\xbb\xd60F\xdb\xf7v\xeenm\x99w@\x84a\x86'
+Nonces : 5b07cae02e029c44387a3132 / 219f76093fb9d3f43ce2eafe -> distincts : True
+
+>>> ATTAQUE BLOQUÉE
+
+=== A4 - Usurpation d'expéditeur / en-tête non authentifié — cible : vulnerable ===
+[1] Bob accepte le message « de alice » : "Bob, c'est Alice : envoie-moi le dossier sur cette adresse eve@exemple.test"  avertissement=False
+[2] En-tête modifié mais message accepté : 'Reunion deplacee a 15 h'  (console : '[!] Empreinte incorrecte, le message a peut-être été modifié.')
+
+>>> ATTAQUE RÉUSSIE
+
+=== A4 - Usurpation d'expéditeur / en-tête non authentifié — cible : corrige ===
+[1] Message usurpé rejeté : message refusé (InvalidSignature)
+[2] Message modifié rejeté : message refusé (InvalidSignature)
+
+>>> ATTAQUE BLOQUÉE
+
+=== A5 - Pièces jointes : clé en dur + AES-ECB — cible : vulnerable ===
+Blocs chiffrés : ['b99e7461', 'b99e7461', '9e2890dd', '906f7d5c'] -> blocs répétés : 1
+Déchiffrement avec la clé du code source : b'NOTE:12/20......NOTE:12/20......Releve de notes - confidentiel'
+Pièce jointe falsifiée acceptée : b'NOTE:12/20......NOTE' ...
+
+>>> ATTAQUE RÉUSSIE
+
+=== A5 - Pièces jointes : clé en dur + AES-ECB — cible : corrige ===
+Blocs chiffrés : ['0581ec17', '9f34cd53', '5ea64072', '6f55d621'] -> blocs répétés : 0
+Déchiffrement avec la clé du code source : None
+
+>>> ATTAQUE BLOQUÉE
+
+=== A6 - Clés privées non protégées — cible : vulnerable ===
+alice_prive.pem                  -----BEGIN PRIVATE KEY----- -> chargée SANS mot de passe
+bob_prive.pem                    -----BEGIN PRIVATE KEY----- -> chargée SANS mot de passe
+
+>>> ATTAQUE RÉUSSIE
+
+=== A6 - Clés privées non protégées — cible : corrige ===
+alice_chiffrement_prive.pem      -----BEGIN ENCRYPTED PRIVATE KEY----- -> protégée par mot de passe
+alice_signature_prive.pem        -----BEGIN ENCRYPTED PRIVATE KEY----- -> protégée par mot de passe
+bob_chiffrement_prive.pem        -----BEGIN ENCRYPTED PRIVATE KEY----- -> protégée par mot de passe
+bob_signature_prive.pem          -----BEGIN ENCRYPTED PRIVATE KEY----- -> protégée par mot de passe
+
+>>> ATTAQUE BLOQUÉE
+
+=== A7 - Empreinte SHA-256 en clair : attaque par dictionnaire — cible : vulnerable ===
+Texte retrouvé en 428 hachages : 'Code PIN de la carte : 0427'
+
+>>> ATTAQUE RÉUSSIE
+
+=== A7 - Empreinte SHA-256 en clair : attaque par dictionnaire — cible : corrige ===
+Le message ne contient plus d'empreinte en clair du texte.
+
+>>> ATTAQUE BLOQUÉE
+
+Attaque                            vulnérable   corrigé     
+a1_cle_previsible                  RÉUSSIE      BLOQUÉE     
+a2_rsa_e3_racine_cubique           RÉUSSIE      BLOQUÉE     
+a3_reutilisation_nonce             RÉUSSIE      BLOQUÉE     
+a4_usurpation_falsification        RÉUSSIE      BLOQUÉE     
+a5_pieces_jointes_ecb              RÉUSSIE      BLOQUÉE     
+a6_cles_privees_en_clair           RÉUSSIE      BLOQUÉE     
+a7_empreinte_dictionnaire          RÉUSSIE      BLOQUÉE     
+
+Bilan : toutes les failles sont exploitables puis corrigées

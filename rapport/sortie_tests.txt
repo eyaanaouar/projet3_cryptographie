@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Eya Naouar\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+rootdir: C:\Users\Eya Naouar\Downloads\QuickChat-audit
+collecting ... collected 26 items
+
+tests/test_securite.py::test_aller_retour PASSED                         [  3%]
+tests/test_securite.py::test_piece_jointe_aller_retour PASSED            [  7%]
+tests/test_securite.py::test_cle_aes_256_bits_et_unique PASSED           [ 11%]
+tests/test_securite.py::test_nonces_jamais_reutilises PASSED             [ 15%]
+tests/test_securite.py::test_rsa_parametres PASSED                       [ 19%]
+tests/test_securite.py::test_paires_chiffrement_et_signature_distinctes PASSED [ 23%]
+tests/test_securite.py::test_oaep_non_deterministe PASSED                [ 26%]
+tests/test_securite.py::test_cles_privees_chiffrees PASSED               [ 30%]
+tests/test_securite.py::test_mauvais_mot_de_passe PASSED                 [ 34%]
+tests/test_securite.py::test_mot_de_passe_obligatoire PASSED             [ 38%]
+tests/test_securite.py::test_rejet_si_champ_binaire_modifie[chiffre] PASSED [ 42%]
+tests/test_securite.py::test_rejet_si_champ_binaire_modifie[nonce] PASSED [ 46%]
+tests/test_securite.py::test_rejet_si_champ_binaire_modifie[cle_chiffree] PASSED [ 50%]
+tests/test_securite.py::test_rejet_si_champ_binaire_modifie[signature] PASSED [ 53%]
+tests/test_securite.py::test_rejet_si_entete_modifiee[de-eve] PASSED     [ 57%]
+tests/test_securite.py::test_rejet_si_entete_modifiee[date-0] PASSED     [ 61%]
+tests/test_securite.py::test_rejet_si_entete_modifiee[id-00000000000000000000000000000000] PASSED [ 65%]
+tests/test_securite.py::test_aad_verifiee_meme_avec_signature_valide PASSED [ 69%]
+tests/test_securite.py::test_usurpation_expediteur PASSED                [ 73%]
+tests/test_securite.py::test_mauvais_destinataire PASSED                 [ 76%]
+tests/test_securite.py::test_rejeu_refuse PASSED                         [ 80%]
+tests/test_securite.py::test_piece_jointe_modifiee_refusee PASSED        [ 84%]
+tests/test_securite.py::test_piece_jointe_renommee_refusee PASSED        [ 88%]
+tests/test_securite.py::test_piece_jointe_sans_motif_ecb PASSED          [ 92%]
+tests/test_securite.py::test_aucune_empreinte_du_clair PASSED            [ 96%]
+tests/test_securite.py::test_messages_ne_s_ecrasent_pas PASSED           [100%]
+
+============================= 26 passed in 14.95s =============================
